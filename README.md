@@ -7,6 +7,12 @@ A bilingual architectural atlas exploring how Shanghai’s industrial past conti
 
 [Website](https://tchesnokovva.github.io/re-shanghai/) · [Updating the site](docs/UPDATES.md)
 
+## Open the atlas
+
+<img src="public/qr/RE-SHANGHAI-QR.png" width="180" alt="QR code for RE:SHANGHAI">
+
+[Download QR SVG](public/qr/RE-SHANGHAI-QR.svg) · [Download QR PNG](public/qr/RE-SHANGHAI-QR.png)
+
 ## Explore
 
 - 2D and height-aware spatial maps, municipal and central-city views, locally hosted vector tiles.
