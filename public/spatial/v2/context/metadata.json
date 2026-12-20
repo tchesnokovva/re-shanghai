@@ -1,0 +1,12 @@
+{
+  "name":"context",
+  "description":"",
+  "version":2,
+  "minzoom":8,
+  "maxzoom":12,
+  "center":"121.5287714,31.2715759,8",
+  "bounds":"120.8004820,30.6592375,122.2570608,31.8839143",
+  "type":"overlay",
+  "format":"pbf",
+  "json":"{\n  \"vector_layers\":[\n    {\n      \"id\":\"context\",\n      \"description\":\"\",\n      \"minzoom\":8,\n      \"maxzoom\":12,\n      \"fields\":{\n        \"kind\":\"String\"\n      }\n    }\n  ],\n  \"tilestats\":{\n    \"layerCount\":1,\n    \"layers\":[\n      {\n        \"layer\":\"context\",\n        \"count\":102615,\n        \"geometry\":\"LineString\",\n        \"attributeCount\":1,\n        \"attributes\":[\n          {\n            \"attribute\":\"kind\",\n            \"count\":4,\n            \"type\":\"string\",\n            \"values\":[\n              \"green\",\n              \"road\",\n              \"urban\",\n              \"water\"\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}"
+}

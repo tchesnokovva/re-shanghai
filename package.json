@@ -1,0 +1,14 @@
+{
+  "name": "re-shanghai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RE:SHANGHAI — an atlas of industrial transformation",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "check": "node scripts/check.mjs && node tests/core.test.mjs",
+    "build": "node scripts/build.mjs --base=/re-shanghai/ && node scripts/verify-build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "start": "node scripts/build.mjs --base=/re-shanghai/ && node scripts/preview.mjs"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "revision": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+  "coverage": "Project text plus Latin and general punctuation; rebuild after adding Chinese copy",
+  "fonts": [
+    {
+      "family": "spacegrotesk",
+      "file": "space-grotesk.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+      "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/spacegrotesk/OFL.txt",
+      "bytes": 91836,
+      "sha256": "8d8e6c5733e181f5841853e9f87c3215f2ecd125fe969525084b5bcb34e8e1ac"
+    },
+    {
+      "family": "inter",
+      "file": "inter.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/inter/OFL.txt",
+      "bytes": 364400,
+      "sha256": "aad59ed54129cb7ebb4abd60fe289a6427f06c00fdfbff0ca04e6c73da05edc5"
+    },
+    {
+      "family": "notosanssc",
+      "file": "noto-sans-sc.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc/OFL.txt",
+      "bytes": 706688,
+      "sha256": "a488741cbe22a449a56c1df1c9be4523e055d42d30502d07f7eb61a78be7da77"
+    },
+    {
+      "family": "ibmplexmono",
+      "file": "ibm-plex-mono.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "license": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexmono/OFL.txt",
+      "bytes": 59484,
+      "sha256": "4c0bfa85d0d1f599ddd8aec5f0a42a118a0ade36e72fd7730af68469ac803452"
+    }
+  ]
+}

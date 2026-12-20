@@ -1,0 +1,138 @@
+[
+  {
+    "position_status": "not_georeferenced",
+    "license": "Original derived mesh; OSM components ODbL-1.0; source images not redistributed",
+    "project_id": "P01",
+    "site_id": "SITE-P01",
+    "units": "metres",
+    "geometry_quality": "OSM outer footprint; internal plan absent",
+    "height_quality": "estimated_levels",
+    "state": "simplified_existing_mass",
+    "name_zh": "1933老场坊 · 外轮廓体量",
+    "name_en": "1933 · outer-envelope study",
+    "note_zh": "OSM外轮廓；4层×3米估算。未重建中庭、廊桥与牛道，不是完整建筑模型。",
+    "note_en": "OSM outer footprint; 4 tagged floors × 3 m estimate. Courtyard, bridges and ramps are not reconstructed.",
+    "sources": [
+      "https://www.openstreetmap.org/way/131469476",
+      "https://www.shhk.gov.cn/qyfwy/030002/030002002/030002002002/20181206/256c3286-4045-43a8-8f7c-ff303d1dc6ef.html"
+    ],
+    "id": "P01",
+    "file": "P01.glb",
+    "bytes": 2788,
+    "vertices": 84
+  },
+  {
+    "position_status": "not_georeferenced",
+    "license": "Original derived mesh; OSM components ODbL-1.0; source images not redistributed",
+    "project_id": "P02",
+    "site_id": "SITE-P02",
+    "units": "metres",
+    "geometry_quality": "OSM centres and radii, circular interpolation; relative positions preserved",
+    "height_quality": "schematic_lower_bound_not_roof_height",
+    "state": "reference_volume",
+    "name_zh": "TANK · 五罐轮廓研究",
+    "name_en": "TANK · five-footprint study",
+    "note_zh": "五个罐体的位置与半径来自OSM，圆周作平滑插值。15米仅为公开室内高度下限的参考体量，不是罐顶高度；穹顶、开口未复原。地图仍将其标为高度未知。",
+    "note_en": "OSM centres and radii, smoothly interpolated circles; relative positions preserved. 15 m is a reference lower bound from published interior-height information, not tank roof height. Domes and openings are omitted; map height remains unknown.",
+    "sources": [
+      "https://www.meet-in-shanghai.net/en/galleries/tank-shanghai-372520/",
+      "https://www.openarch.com/sites/default/files/pdf/2019-12/2019_07_AJ.pdf"
+    ],
+    "id": "P02",
+    "file": "P02.glb",
+    "bytes": 47504,
+    "vertices": 3780
+  },
+  {
+    "position_status": "not_georeferenced",
+    "license": "Original derived mesh; OSM components ODbL-1.0; source images not redistributed",
+    "project_id": "P03",
+    "site_id": "SITE-P03",
+    "units": "normalized; not metres",
+    "geometry_quality": "Non-spatial exploded typology diagram",
+    "height_quality": "not_metric",
+    "state": "typology_only",
+    "name_zh": "杨树浦 · 灰仓与净水池",
+    "name_en": "Yangshupu · silos and water basins",
+    "note_zh": "仅表达三个灰罐与两个净水池的类型关系。排列、比例和高度均为无量纲图解，不是现场总平面或测量模型。",
+    "note_en": "Typological diagram of three ash silos and two water basins. Arrangement, proportions and heights are dimensionless; not a measured site layout.",
+    "sources": [
+      "https://www.shyp.gov.cn/shypq/myyp/20250307/475621.html",
+      "https://m.fx361.com/news/2020/0714/11422070.html"
+    ],
+    "id": "P03",
+    "file": "P03.glb",
+    "bytes": 49820,
+    "vertices": 3996
+  },
+  {
+    "position_status": "not_georeferenced",
+    "license": "Original derived mesh; OSM components ODbL-1.0; source images not redistributed",
+    "project_id": "P35",
+    "site_id": "SITE-ZJ",
+    "units": "metres",
+    "geometry_quality": "Published 4×2 cylinders, diameter 10.4 m, height 30 m",
+    "height_quality": "published_historic_dimension",
+    "state": "historic_uncut_envelope_NOT_current",
+    "name_zh": "八联筒 · 改造前体量",
+    "name_en": "Eight silos · historic envelope",
+    "note_zh": "4×2、直径10.4米、高30米有施工方资料。模型表示斜切前的历史体量；2025年已完成斜切。因缺少切面空间定位，不伪造当前或完工形态。未定位到场地中心点。",
+    "note_en": "Contractor documents 4×2 cylinders, 10.4 m diameter and 30 m height. Model is the historic uncut envelope; cutting was completed in 2025. Missing plane coordinates prevent a current/completed-state reconstruction. Not anchored to the site centroid.",
+    "sources": [
+      "https://www.scg.com.cn/scg_jtyw/2025-04-27/Detail_238254.htm"
+    ],
+    "id": "P35",
+    "file": "P35.glb",
+    "bytes": 74668,
+    "vertices": 6048
+  },
+  {
+    "position_status": "not_georeferenced",
+    "license": "Original derived mesh; OSM components ODbL-1.0; source images not redistributed",
+    "project_id": "P24",
+    "site_id": "SITE-ZJ",
+    "units": "normalized; not metres",
+    "geometry_quality": "Conceptual retained-wall / floating-volume diagram",
+    "height_quality": "not_metric",
+    "state": "design_relationship_NOT_asbuilt",
+    "name_zh": "The Ark · 新旧关系",
+    "name_en": "The Ark · old and new",
+    "note_zh": "依据MAD的长仓体与浮起金属体量说明绘制关系图。无量纲、非实际比例；不表示真实屋顶曲面、结构或施工状态。",
+    "note_en": "Normalized relational diagram based on MAD’s retained long warehouse and floating metal volume. Not actual proportions, roof curvature, structure or construction state.",
+    "sources": [
+      "https://www.i-mad.com/zh/projects/the-ark"
+    ],
+    "id": "P24",
+    "file": "P24.glb",
+    "bytes": 2948,
+    "vertices": 72
+  },
+  {
+    "id": "P36",
+    "project_id": "P36",
+    "site_id": "SITE-ZJ",
+    "file": null,
+    "name_zh": "十联筒 · 原址复建",
+    "name_en": "Ten silos · reconstruction",
+    "state": "under_construction",
+    "note_zh": "现有资料确认原址复建；缺少可核验的独立坐标、尺寸及完整图纸。此版本不生成猜测体量。",
+    "note_en": "Reconstruction is documented. Verified individual location, dimensions and complete plans are missing; no guessed massing is generated.",
+    "sources": [
+      "http://tongjihbzx.com/a/xinwenzixun/gongshixingxi/174.html"
+    ]
+  },
+  {
+    "id": "P37",
+    "project_id": "P37",
+    "site_id": "SITE-ZJ",
+    "file": null,
+    "name_zh": "窑尾塔 · 保留与加建",
+    "name_en": "Kiln-tail tower · retained and added",
+    "state": "under_construction",
+    "note_zh": "缺少可核验的塔体尺寸、构架定位及高度。保留研究记录和来源，不以普通盒体替代真实塔架。",
+    "note_en": "Verified dimensions, frame placement and height are unavailable. Record and sources are retained; no generic box substitutes for the tower.",
+    "sources": [
+      "https://www.designverse.com.cn/article/space/451051"
+    ]
+  }
+]

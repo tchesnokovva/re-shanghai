@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pbf -text
+*.ttf -text
+*.glb -text
+*.png -text
