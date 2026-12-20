@@ -1,3 +1,5 @@
+> Current display policy: the original v2 data below are unchanged. Unknown source heights remain null/zero in the source tiles; the architectural-pilot renderer uses a uniform schematic 6 m background mass (2 m for the identified partly buried TANK roof). See [display policy](../../models/display_policy.json) and [model provenance](../../models/model_manifest.json). These are display approximations, not measured elevations.
+
 # RE:SHANGHAI spatial derivatives
 
 Building footprints, parts, administrative boundaries, inland water, roads and landuse: © OpenStreetMap contributors, ODbL 1.0. Local Geofabrik Shanghai snapshot 2026-12-14. https://www.openstreetmap.org/copyright and https://download.geofabrik.de/asia/china/shanghai.html

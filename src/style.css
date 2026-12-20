@@ -37,3 +37,5 @@ body{font-weight:400}h1,h2,h3,.map-title,.metric-number,.large-year strong,.cine
 #object-layer[data-lod="0"] .pin-label{display:none!important}#object-layer[data-lod="0"] .object-marker .pin{width:9px;height:9px;left:-4.5px;top:-4.5px}#object-layer[data-lod="0"] .object-marker.poi-marker .pin{font-size:15px}
 
 .architecture-open #export-tools [data-action="export-svg"]{display:none}.architecture-open.cinematic #export-tools{z-index:25}.study-close:focus-visible{outline:2px solid var(--blue)}
+
+.study-groups{display:flex;gap:14px;padding:8px 18px;font-size:10px;border-top:1px solid var(--line)}.study-groups label{display:flex;gap:5px;align-items:center}.study-groups input{accent-color:var(--ink)}

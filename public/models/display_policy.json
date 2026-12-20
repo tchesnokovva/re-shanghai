@@ -1,0 +1,34 @@
+{
+  "unknown_height": {
+    "source_status": "unknown",
+    "height_m": null,
+    "display_height_m": 6,
+    "display_status": "schematic",
+    "reason": "Uniform neutral background mass; never measured height or inferred floors"
+  },
+  "evidence_priority": [
+    "corroborated_published_height",
+    "corroborated_storey_count_if_available",
+    "other_open_height_or_tagged_storey_estimate",
+    "schematic"
+  ],
+  "source_attribute_preference": [
+    "verified_height",
+    "osm_height",
+    "estimated_levels",
+    "schematic"
+  ],
+  "height_priority_note": "OSM height and storey tags are source assertions; metric tags are preferred within that uncorroborated class",
+  "levels_metres": 3,
+  "original_height_attributes_unchanged": true,
+  "footprints": "155478 source features, unchanged; OSM coverage is incomplete",
+  "administration": "OSM relation 913067, not a loaded-data rectangle",
+  "districts": "FINAL_HANDOFF/MAPS_FINAL/gis/after_industry_maps_final.gpkg base_districts; 16 districts; WGS84 display simplification 0.00012 degrees",
+  "roof_platform_exceptions": {
+    "w745536121": {
+      "display_height_m": 2,
+      "status": "schematic_partly_buried_museum_roof",
+      "source": "https://www.archdaily.com/935196/tank-shanghai-open-architecture"
+    }
+  }
+}
