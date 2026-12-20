@@ -1,5 +1,5 @@
 import {tr,label,name,dictionaries} from './i18n.js';
-import {createStore,filterProjects,getItems,aggregateSocial,resolve,idOf,esc,distance,distanceText,isVisitEligible} from './model.js';
+import {createStore,filterProjects,getItems,aggregateSocial,resolve,idOf,esc,distance,distanceText,isVisitEligible,readRoute} from './model.js';
 import {CityScene,functionColors} from './city-scene.js';
 import {barChart,counts,sankey,yearHistogram} from './charts.js';
 import {pointLink,routeLink,platform} from './navigation.js';
@@ -9,8 +9,7 @@ import {fontExportReady,embeddedFontStyle} from './typography.js';
 const $=s=>document.querySelector(s), modes=['explore','transformations','social','architecture','routes','about'];
 const [data,pois,routes]=await Promise.all(['./public/data/atlas.json','./public/data/pois.json','./public/data/routes.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json();})));
 let persisted={};try{persisted=JSON.parse(localStorage.getItem('after-industry-day-v1')||'{}');}catch{}
-const hash=new URLSearchParams(location.hash.slice(1));
-const store=createStore({lang:hash.get('lang')==='en'?'en':'zh',mode:modes.includes(hash.get('mode'))?hash.get('mode'):'explore',selected:hash.get('id')||null,showBuildings:true,...Object.fromEntries(['time','budget','interest','navProvider','navMode'].filter(k=>persisted[k]).map(k=>[k,persisted[k]]))});
+const store=createStore({...readRoute(location.hash),showBuildings:true,...Object.fromEntries(['time','budget','interest','navProvider','navMode'].filter(k=>persisted[k]).map(k=>[k,persisted[k]]))});
 let plan=[...new Set((persisted.stops||[]).filter(id=>resolve(data,pois,id)&&isVisitEligible(resolve(data,pois,id))))],routeView='curated',layersOpen=false,navTarget=null,toastTimer;
 let filtered=[],items=[],social=null;
 const t=k=>tr(k,store.get().lang), l=(g,k)=>label(g,k,store.get().lang), n=p=>name(p,store.get().lang), zh=()=>store.get().lang==='zh';
@@ -88,7 +87,7 @@ function render(){const s=store.get();filtered=filterProjects(data,s);items=getI
  scene?.links((route?route.stops:routeView==='day'?plan:[]).map(id=>resolve(data,pois,id)).filter(Boolean));
  history.replaceState(null,'',`#mode=${s.mode}&lang=${s.lang}${s.selected?'&id='+encodeURIComponent(s.selected):''}`);
 }
-store.subscribe((state,patch)=>{render();if('mode'in patch)$('#panel').scrollTop=0;if('cinematic'in patch){requestAnimationFrame(()=>{scene?.map.resize();scene?.position();});}if('pitch'in patch)scene?.camera({pitch:state.pitch,bearing:state.pitch? -24:0});persist();});
+store.subscribe((state,patch)=>{render();if('mode'in patch)$('#panel').scrollTop=0;if('cinematic'in patch||'mobilePanel'in patch||'mode'in patch){requestAnimationFrame(()=>{scene?.map.resize();scene?.position();});}if('pitch'in patch)scene?.camera({pitch:state.pitch,bearing:state.pitch? -24:0});persist();});
 
 function showNavigation(id,from=null){navTarget={id,from};renderNavigation();$('#nav-dialog').showModal();}
 function renderNavigation(){const s=store.get(),item=resolve(data,pois,navTarget.id),from=navTarget.from?resolve(data,pois,navTarget.from):null;const native=routeLink(item,from,s.navProvider,s.navMode,true,platform()),web=pointLink(item,s.navProvider,false),routeWeb=s.navProvider==='baidu'&&s.navMode!=='ride'?routeLink(item,from,'baidu',s.navMode,false):null;

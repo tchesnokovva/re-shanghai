@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {filterProjects,aggregateSocial,distance,initialState,isVisitEligible} from '../src/model.js';
+import {filterProjects,aggregateSocial,distance,initialState,isVisitEligible,readRoute} from '../src/model.js';
 import {pointLink,routeLink} from '../src/navigation.js';
 const data=JSON.parse(await readFile(new URL('../public/data/atlas.json',import.meta.url),'utf8'));
 const pois=JSON.parse(await readFile(new URL('../public/data/pois.json',import.meta.url),'utf8'));
@@ -19,4 +19,5 @@ test('Navigation carries official coordinate flags and valid axis order',()=>{le
 test('Distances are geographic straight-line distances',()=>{assert.equal(distance({lon:121.5,lat:31.2},{lon:121.5,lat:31.2}),0);assert(distance({lon:121.5,lat:31.2},{lon:121.5,lat:31.21})>1100);});
 test('Public projection has no internal Russian notes',()=>{assert(!/[А-Яа-яЁё]/.test(JSON.stringify(data)));});
 test('Site status cannot overstate child opening and the source cross-link is repaired',()=>{assert.equal(data.sites.filter(s=>s.site_status_2026==='completed_unverified').length,4);assert(!data.projects.find(p=>p.project_id==='P24').source_ids.includes('S17A-01'));assert(data.projects.find(p=>p.project_id==='P32').source_ids.includes('S17A-01'));assert.equal(data.projects.find(p=>p.project_id==='P52').confirmed_year,2022);});
+test('Direct URL initializes the matching catalogue and mobile surface',()=>{let route=readRoute('#mode=architecture&lang=en&id=P02');assert.equal(route.mode,'architecture');assert.equal(route.level,'projects');assert.equal(route.selected,'P02');assert.equal(route.lang,'en');assert.equal(route.mobilePanel,'list');assert.equal(readRoute('#mode=social').theme,'social');assert.equal(readRoute('#mode=unknown').mode,'explore');assert.equal(readRoute('').mobilePanel,'map');});
 console.log(JSON.stringify({passed:checks.length,checks},null,2));

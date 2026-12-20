@@ -16,3 +16,14 @@ export function getItems(data,pois,state,projects){if(state.level==='pois')retur
 export function resolve(data,pois,id){return data.projects.find(x=>x.project_id===id)||data.sites.find(x=>x.site_id===id)||pois.find(x=>x.poi_id===id);}
 export const idOf=p=>p.project_id||p.site_id||p.poi_id;
 export const isVisitEligible=p=>p.project_id?p.status_2026!=='under_construction'&&p.access_category!=='under_construction':p.site_status_2026!=='under_construction'&&p.access_category!=='under_construction'&&p.visitor?.access_category!=='under_construction';
+
+// A direct URL must initialize the same mode, catalogue level and mobile surface as UI navigation.
+export function readRoute(hash='') {
+ const params=new URLSearchParams(hash.replace(/^#/,''));
+ const requested=params.get('mode');
+ const mode=['explore','transformations','social','architecture','routes','about'].includes(requested)?requested:'explore';
+ return {mode,lang:params.get('lang')==='en'?'en':'zh',selected:params.get('id')||null,
+  level:['social','architecture','transformations'].includes(mode)?'projects':'sites',
+  theme:({transformations:'function',social:'social',routes:'access'})[mode]||'heritage',
+  showPOI:!['social','transformations'].includes(mode),mobilePanel:mode==='explore'?'map':'list'};
+}
