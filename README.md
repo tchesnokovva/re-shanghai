@@ -30,6 +30,12 @@ Story is a full-screen narrative with six chapters, including social analysis an
 
 Press **C** for the cinematic scene library C01–C11. Select a scene, then Play/Pause or Replay. **H** hides controls; Space pauses playback; the final frame holds. Capture at 1920×1080. Direct scene links use `#film=C05&lang=zh&clean=1&time=0`. The 1933 and TANK match-cut camera settings are in `public/film/camera_presets.json`; these are source-informed approximations, not calibrated footage tracking. Private filming stills are excluded from this repository.
 
+## Spatial social analysis
+
+Global charts retain 719 unique publications; project associations total 741. Category maps use a conservative subset of 684 publications with one mentioned project and high/medium link confidence; 34 multi-mention publications and one low-confidence association are excluded from project-level category attribution. Coding is still publication-level, not independently verified activity at a building. The anonymous aggregate projection is `public/data/social_spatial.json`.
+
+Four sampled projects lack coordinates. Their 74 links remain in research totals but are not plotted; the mapped union is 648 unique publications / 667 links. Marker area represents linked-publication counts, never visits or platform popularity. Hover/focus or select a Story category to update the map; select it again to return to the sample overview. C09 records the same component with automatic category comparison.
+
 ## Run locally
 
 Node.js 22 or newer is sufficient. There are no npm dependencies to install.

@@ -1,3 +1,4 @@
+import {cleanGeometry} from './geometry-hygiene.js';
 import * as THREE from '../public/vendor/three/three.module.min.js';
 import {GLTFLoader} from '../public/vendor/three/loaders/GLTFLoader.js';
 
@@ -22,8 +23,8 @@ export class ArchitecturalLayer {
  async load(m){
   if(this.records.has(m.model_id)||this.pending.has(m.model_id)||this.errors[m.model_id])return;
   const task=this.loader.loadAsync(ROOT+m.glb).then(gltf=>{
-   const group=gltf.scene;group.name=m.model_id;let triangles=0,meshes=0;
-   group.traverse(o=>{if(!o.isMesh||o.userData.isOutline)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.userData.elementClass=o.userData.element_class||o.parent?.name||'existing_structure';o.material=o.material.clone();o.material.roughness=1;o.material.metalness=0;o.material.polygonOffset=true;o.material.polygonOffsetFactor=1;o.material.polygonOffsetUnits=1;o.material.transparent=true;
+   const group=gltf.scene;group.name=m.model_id;let triangles=0,meshes=0,geometryCleanup={duplicate:0,degenerate:0};
+   group.traverse(o=>{if(!o.isMesh||o.userData.isOutline)return;const cleaned=cleanGeometry(o.geometry);o.geometry=cleaned.geometry;geometryCleanup.duplicate+=cleaned.duplicate;geometryCleanup.degenerate+=cleaned.degenerate;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.userData.elementClass=o.userData.element_class||o.parent?.name||'existing_structure';o.material=o.material.clone();o.material.roughness=1;o.material.metalness=0;o.material.polygonOffset=true;o.material.polygonOffsetFactor=1;o.material.polygonOffsetUnits=1;o.material.transparent=true;
     o.material.userData.originalColor=o.material.color.clone();const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,55),new THREE.LineBasicMaterial({color:o.userData.elementClass==='new_structure'?'#d8dcd9':'#292D2D',transparent:true,opacity:.65,depthWrite:false}));edges.name='architectural_edges';edges.userData.elementClass='architectural_edges';edges.raycast=()=>{};o.add(edges);
 
    });
@@ -32,7 +33,7 @@ export class ArchitecturalLayer {
    group.add(outline);
    const anchor=maplibregl.MercatorCoordinate.fromLngLat(m.coordinates,0),scale=anchor.meterInMercatorCoordinateUnits();
    const matrix=new THREE.Matrix4().makeTranslation(anchor.x,anchor.y,anchor.z).scale(new THREE.Vector3(scale,-scale,scale)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY((m.orientation||0)*Math.PI/180));
-   this.scene.add(group);this.records.set(m.model_id,{meta:m,group,matrix,outline,triangles,meshes});this.owner.updateModelExclusions();this.owner.position();this.map.triggerRepaint();
+   this.scene.add(group);this.records.set(m.model_id,{meta:m,group,matrix,outline,triangles,meshes,geometryCleanup});this.owner.updateModelExclusions();this.owner.position();this.map.triggerRepaint();
   }).catch(e=>{this.errors[m.model_id]=String(e);console.error('Architectural model failed',m.model_id,e);}).finally(()=>this.pending.delete(m.model_id));this.pending.set(m.model_id,task);return task;
  }
  update(){if(!this.map)return;const bounds=this.map.getBounds();for(const m of this.manifest)if(this.eligible(m)&&this.map.getZoom()>=(m.poi_id?11.8:14)&&bounds.contains(m.coordinates))this.load(m);this.map.triggerRepaint();}
@@ -93,7 +94,7 @@ export class ArchitecturalLayer {
  hasVisible(id){return [...this.records.values()].some(r=>[r.meta.site_id,r.meta.project_id,r.meta.poi_id].filter(Boolean).includes(id)&&this.alpha(r.meta)>.95);}
  setControls(patch){Object.assign(this.controls,patch);this.owner.updateVisibility();this.update();this.owner.updateModelExclusions();return this.getState();}
  projectPoint(id,point=[0,0,0]){const r=this.records.get(id);if(!r?.screenMatrix)return null;const p=new THREE.Vector3(...point).applyMatrix4(r.screenMatrix),canvas=this.map.getCanvas(),rect=canvas.getBoundingClientRect();return {x:rect.left+(p.x+1)*canvas.clientWidth/2,y:rect.top+(1-p.y)*canvas.clientHeight/2};}
- getState(){return {controls:this.controls,contextEdgeFeatures:this.contextCount||0,loaded:[...this.records.values()].map(r=>({model_id:r.meta.model_id,entity_id:r.meta.project_id||r.meta.poi_id,triangles:r.triangles,meshes:r.meshes,opacity:this.alpha(r.meta)})),pending:[...this.pending.keys()],errors:{...this.errors}};}
+ getState(){return {controls:this.controls,contextEdgeFeatures:this.contextCount||0,loaded:[...this.records.values()].map(r=>({model_id:r.meta.model_id,entity_id:r.meta.project_id||r.meta.poi_id,triangles:r.triangles,meshes:r.meshes,geometryCleanup:r.geometryCleanup,opacity:this.alpha(r.meta)})),pending:[...this.pending.keys()],errors:{...this.errors}};}
  async whenReady(){this.update();await Promise.all([...this.pending.values()]);this.map.triggerRepaint();}
  onRemove(){this.map.off('click',this.click);this.map.off('idle',this.refreshContext);this.contextLine?.geometry.dispose();this.contextLine?.material.dispose();for(const r of this.records.values())r.group.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});this.renderer.dispose();}
 }
