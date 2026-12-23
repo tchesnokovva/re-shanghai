@@ -24,6 +24,12 @@ A bilingual architectural atlas exploring how Shanghai’s industrial past conti
 
 The catalogue is a documented research sample, **not a complete register of Shanghai’s industrial buildings**. The target social sample contains **719 unique publications and 741 project–publication associations**; these measure different units. Online engagement is not visitor attendance. Construction is distinguished from completed adaptive reuse. City POIs do not enter renovation statistics.
 
+## Story, Atlas and capture mode
+
+Story is the default entry, with six research chapters. Atlas retains the interactive map, catalogue, transformations, social analysis and itinerary tools; About explains sources and limitations.
+
+Press **C** for the cinematic scene library C01–C11. Select a scene, then Play/Pause or Replay. **H** hides controls; Space pauses playback; the final frame holds. Capture at 1920×1080. Direct scene links use `#film=C05&lang=zh&clean=1&time=0`. The 1933 and TANK match-cut camera settings are in `public/film/camera_presets.json`; these are source-informed approximations, not calibrated footage tracking. Private filming stills are excluded from this repository.
+
 ## Run locally
 
 Node.js 22 or newer is sufficient. There are no npm dependencies to install.

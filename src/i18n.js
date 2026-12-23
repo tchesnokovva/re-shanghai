@@ -1,4 +1,5 @@
 export const words = {
+ spatialConditions:['空间条件','Spatial conditions'],
  explore:['探索','Explore'], transformations:['转型','Transformations'], social:['社会感知','Social life'], architecture:['建筑','Architecture'], routes:['路线','Routes'], about:['关于研究','About'],
  sites:['工业场地','Industrial sites'], projects:['建筑项目','Architectural projects'], pois:['城市地点','City places'], search:['搜索名称、建筑师或旧厂名','Search names, architects or former factories'],
  all:['全部','All'], district:['地区','District'], industry:['原有产业','Former industry'], function:['当代功能','Current use'], strategy:['建筑策略','Strategy'], status:['实施状态','Implementation'], access:['开放方式','Access'], preservation:['实体保存','Physical preservation'], intervention:['介入类型','Intervention type'],

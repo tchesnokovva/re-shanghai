@@ -1,7 +1,7 @@
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const distance=(a,b)=>{if(!a||!b||a.lon==null||b.lon==null)return null;const rad=Math.PI/180, dlat=(b.lat-a.lat)*rad,dlon=(b.lon-a.lon)*rad;return 6371008.8*2*Math.asin(Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dlon/2)**2));};
 export const distanceText=d=>d==null?'—':d<1000?`${Math.round(d)} m`:`${(d/1000).toFixed(1)} km`;
-export const initialState={mode:'explore',lang:'zh',level:'sites',theme:'heritage',selected:null,query:'',district:'',industry:'',function:'',strategy:'',status:'',access:'',intervention:'',year:null,pitch:0,layout:'map',cinematic:false,showPOI:true,showBuildings:true,showRoads:true,showWater:true,showIndustrialLand:false,socialScheme:'A',socialScope:'filtered',showFilters:false,mobilePanel:'map',activeRoute:null,spatialScope:'Central',chart:'functions',navProvider:'amap',navMode:'walk',navOrigin:'current',navigationIndex:0,budget:'any',time:'halfDay',interest:'all'};
+export const initialState={section:'story',storyChapter:0,storyStep:0,analysisScope:'all',mode:'explore',lang:'zh',level:'sites',theme:'heritage',selected:null,query:'',district:'',industry:'',function:'',strategy:'',status:'',access:'',intervention:'',year:null,pitch:0,layout:'map',cinematic:false,showPOI:true,showBuildings:true,showRoads:true,showWater:true,showIndustrialLand:false,socialScheme:'A',socialScope:'filtered',showFilters:false,mobilePanel:'map',activeRoute:null,spatialScope:'Central',chart:'functions',navProvider:'amap',navMode:'walk',navOrigin:'current',navigationIndex:0,budget:'any',time:'halfDay',interest:'all'};
 export function createStore(value={}) {let state={...initialState,...value};const listeners=new Set();return {get:()=>state,set:patch=>{state={...state,...patch};listeners.forEach(f=>f(state,patch));},subscribe:f=>(listeners.add(f),()=>listeners.delete(f))};}
 export function filterProjects(data,state){return data.projects.filter(p=>{
  if(state.query){let hay=[p.name_zh,p.name_en,p.architect_office,p.architect_name,p.site_name_zh,p.editorial_en?.original,p.editorial_en?.architect,...p.aliases_list].join(' ').toLowerCase();if(!hay.includes(state.query.toLowerCase()))return false;}
@@ -22,8 +22,8 @@ export function readRoute(hash='') {
  const params=new URLSearchParams(hash.replace(/^#/,''));
  const requested=params.get('mode');
  const mode=['explore','transformations','social','architecture','routes','about'].includes(requested)?requested:'explore';
- return {mode,lang:params.get('lang')==='en'?'en':'zh',selected:params.get('id')||null,
+ return {section:['story','atlas','about'].includes(params.get('section'))?params.get('section'):requested?(mode==='about'?'about':'atlas'):'story',mode,lang:params.get('lang')==='en'?'en':'zh',selected:params.get('id')||null,
   level:['social','architecture','transformations'].includes(mode)?'projects':'sites',
   theme:({transformations:'function',social:'social',routes:'access'})[mode]||'heritage',
-  showPOI:!['social','transformations'].includes(mode),mobilePanel:mode==='explore'?'map':'list'};
+  showPOI:!!requested&&params.get('section')!=='story'&&!['social','transformations'].includes(mode),mobilePanel:mode==='explore'?'map':'list'};
 }

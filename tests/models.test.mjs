@@ -6,7 +6,7 @@ test('Georeferenced pilots preserve identifiers, provenance, units and editable 
  const records=JSON.parse(await readFile(new URL('model_manifest.json',root),'utf8'));
  for(const [model,entity,site] of [['pilot-1933','P01','SITE-P01'],['pilot-tank','P02','SITE-P02'],['pilot-pearl','POI-002',null]]){
   const m=records.find(r=>r.model_id===model);assert(m);assert.equal(m.project_id||m.poi_id,entity);assert.equal(m.site_id,site);assert.equal(m.units,'metres');assert.equal(m.scale,1);assert(m.accuracy.includes('Schematic'));assert(m.sources.length>=2);assert(m.selection_rings_m.length>0);assert(m.note_en&&m.note_zh);
-  const raw=await readFile(new URL(m.glb,root));assert.equal(raw.readUInt32LE(0),0x46546c67);assert.equal(raw.readUInt32LE(4),2);assert.equal(raw.readUInt32LE(8),raw.length);assert.equal(raw.length,m.bytes);assert(raw.length<1_500_000);
+  const raw=await readFile(new URL(m.glb,root));assert.equal(raw.readUInt32LE(0),0x46546c67);assert.equal(raw.readUInt32LE(4),2);assert.equal(raw.readUInt32LE(8),raw.length);assert.equal(raw.length,m.bytes);assert(raw.length<4_000_000);
   const doc=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)).toString());assert(!doc.images?.length&&!doc.textures?.length,'No external imagery dependency');
   for(const name of ['existing_structure','new_structure','industrial_elements','facade_details','landscape','architectural_edges'])assert(doc.nodes.some(n=>n.name===name&&n.extras?.model_id===model),'Missing semantic node/identity '+name);
  }

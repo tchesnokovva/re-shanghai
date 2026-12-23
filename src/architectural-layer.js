@@ -25,11 +25,7 @@ export class ArchitecturalLayer {
    const group=gltf.scene;group.name=m.model_id;let triangles=0,meshes=0;
    group.traverse(o=>{if(!o.isMesh||o.userData.isOutline)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.userData.elementClass=o.userData.element_class||o.parent?.name||'existing_structure';o.material=o.material.clone();o.material.roughness=1;o.material.metalness=0;o.material.polygonOffset=true;o.material.polygonOffsetFactor=1;o.material.polygonOffsetUnits=1;o.material.transparent=true;
     o.material.userData.originalColor=o.material.color.clone();const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,32),new THREE.LineBasicMaterial({color:o.userData.elementClass==='new_structure'?'#d8dcd9':'#292D2D',transparent:true,opacity:.65,depthWrite:false}));edges.name='architectural_edges';edges.userData.elementClass='architectural_edges';edges.raycast=()=>{};o.add(edges);
-    // Thin inverted hull supplies silhouettes on smooth tanks/spheres, where
-    // sharp-edge extraction alone cannot produce a view-dependent contour.
-    const material=new THREE.MeshBasicMaterial({color:'#292D2D',side:THREE.BackSide,transparent:true,depthWrite:false});
-    material.onBeforeCompile=shader=>{shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed += normal * 0.07;');};
-    const silhouette=new THREE.Mesh(o.geometry,material);silhouette.name='architectural_silhouette';silhouette.userData.isOutline=true;silhouette.userData.elementClass=o.userData.elementClass;silhouette.raycast=()=>{};o.add(silhouette);
+
    });
    const outline=new THREE.Group();outline.name='selection_outline';
    for(const ring of m.selection_rings_m||[]){const geo=new THREE.BufferGeometry().setFromPoints(ring.map(([x,y])=>new THREE.Vector3(x,.3,-y)));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:'#BFFF00',transparent:true,opacity:.9,depthWrite:false,depthTest:false}));line.raycast=()=>{};outline.add(line);}
@@ -41,33 +37,47 @@ export class ArchitecturalLayer {
  }
  update(){if(!this.map)return;const bounds=this.map.getBounds();for(const m of this.manifest)if(this.eligible(m)&&this.map.getZoom()>=(m.poi_id?11.8:14)&&bounds.contains(m.coordinates))this.load(m);this.map.triggerRepaint();}
  contextEdges(){
-  if(!this.owner.state.pitch||this.map.getZoom()<14.3||!this.map.getLayer('building-footprints'))return;
+  if(!this.owner.state.pitch||this.map.getZoom()<16||!this.map.getLayer('building-footprints'))return;
   const c=this.map.getCenter(),features=this.map.queryRenderedFeatures(undefined,{layers:['building-footprints']}),key=[c.lng.toFixed(5),c.lat.toFixed(5),this.map.getZoom().toFixed(2),features.length,this.owner.exclusionKey].join('/');if(key===this.contextKey)return;this.contextKey=key;
   const anchor=maplibregl.MercatorCoordinate.fromLngLat(c),scale=anchor.meterInMercatorCoordinateUnits(),points=[],seen=new Set(),limit=innerWidth<761?1800:5000;
   const point=(p,h)=>{const a=maplibregl.MercatorCoordinate.fromLngLat(p);return [(a.x-anchor.x)/scale,h,(a.y-anchor.y)/scale];};
   for(const f of features){const id=f.properties.feature_id;if(seen.has(id))continue;seen.add(id);if(seen.size>limit)break;const height=id==='w745536121'?2:f.properties.height_status==='unknown'?6:Number(f.properties.render_height_m);if(!(height>0))continue;const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
    for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){const a=point(ring[i-1],height),b=point(ring[i],height);points.push(...a,...b);if(i%2===0)points.push(...a,...point(ring[i-1],0));}
   }
-  if(this.contextLine)this.contextScene.remove(this.contextLine);this.contextLine?.geometry.dispose();this.contextLine?.material.dispose();this.contextLine=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3)),new THREE.LineBasicMaterial({color:'#919693',transparent:true,opacity:.32,depthWrite:false}));this.contextLine.frustumCulled=false;this.contextScene.add(this.contextLine);
+  if(this.contextLine)this.contextScene.remove(this.contextLine);this.contextLine?.geometry.dispose();this.contextLine?.material.dispose();this.contextLine=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3)),new THREE.LineBasicMaterial({color:'#919693',transparent:true,opacity:.15,depthWrite:false}));this.contextLine.frustumCulled=false;this.contextScene.add(this.contextLine);
   this.contextMatrix=new THREE.Matrix4().makeTranslation(anchor.x,anchor.y,0).scale(new THREE.Vector3(scale,-scale,scale)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2));this.contextCount=seen.size;this.map.triggerRepaint();
  }
  render(gl,args){
   const projection=new THREE.Matrix4().fromArray(args.defaultProjectionData.mainMatrix);
-  if(this.contextLine&&this.controls.cityContext&&this.owner.state.pitch&&this.owner.state.showBuildings&&this.map.getZoom()>=14.3){this.camera.projectionMatrix.copy(projection).multiply(this.contextMatrix);this.renderer.resetState();this.renderer.render(this.contextScene,this.camera);}
+  if(this.contextLine&&this.controls.cityContext&&this.owner.state.pitch&&this.owner.state.showBuildings&&this.map.getZoom()>=16){this.camera.projectionMatrix.copy(projection).multiply(this.contextMatrix);this.renderer.resetState();this.renderer.render(this.contextScene,this.camera);}
   for(const record of this.records.values()){
    const {meta:m,group,matrix,outline}=record,alpha=this.alpha(m)*this.controls.opacity;
    for(const r of this.records.values())r.group.visible=r===record&&alpha>0;
    if(alpha<=0)continue;
    const selected=[m.project_id,m.site_id,m.poi_id].filter(Boolean).includes(this.owner.state.selected);
-   group.traverse(o=>{if(o===group||o===outline)return;const kind=o.userData.elementClass||o.name;if(o.userData.isOutline){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity;o.material.color.set(this.controls.edgeColors?.[kind]||(kind==='new_structure'?'#d8dcd9':'#292D2D'));return;}if(o.isMesh){o.visible=this.controls[kind]!==false;o.material.opacity=alpha;if(this.controls.surfaceColors?.[kind])o.material.color.set(this.controls.surfaceColors[kind]);else o.material.color.copy(o.material.userData.originalColor);}else if(o.isLineSegments){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity;const parent=o.parent.userData.elementClass;o.material.color.set(this.controls.edgeColors?.[parent]||(parent==='new_structure'?'#d8dcd9':'#292D2D'));}});
+   group.traverse(o=>{if(o===group||o===outline)return;const kind=o.userData.elementClass||o.name;if(o.userData.isOutline){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity;o.material.color.set(this.controls.edgeColors?.[kind]||(kind==='new_structure'?'#d8dcd9':'#292D2D'));return;}if(o.isMesh){o.visible=this.controls[kind]!==false&&(kind!=='facade_details'||m.project_id!=='P01'||this.map.getZoom()>=17.5||this.owner.state.cinematic);o.material.opacity=alpha;if(this.controls.surfaceColors?.[kind])o.material.color.set(this.controls.surfaceColors[kind]);else o.material.color.copy(o.material.userData.originalColor);}else if(o.isLineSegments){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity*(m.poi_id ? .22 : Math.max(.15,Math.min(1,(this.map.getZoom()-15)/3)));const parent=o.parent.userData.elementClass;o.material.color.set(this.controls.edgeColors?.[parent]||(parent==='new_structure'?'#d8dcd9':'#292D2D'));}});
    // Only the sourced ground outline is lime; surfaces and architectural edges
    // keep the retained/new semantics, including when a model is selected.
-   outline.visible=selected;
+   outline.visible=false;
    this.camera.projectionMatrix.copy(projection).multiply(matrix);this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();record.screenMatrix=this.camera.projectionMatrix.clone();
    this.renderer.resetState();this.renderer.render(this.scene,this.camera);
   }
+  const chosen=[...this.records.values()].find(r=>!r.meta.poi_id&&[r.meta.project_id,r.meta.site_id].includes(this.owner.state.selected)&&this.alpha(r.meta)>.9);if(chosen)this.drawSelection(chosen,gl);
   for(const r of this.records.values())r.group.visible=this.alpha(r.meta)>0;
   this.renderer.resetState();this.owner.el.dataset.modelsReady=String(this.records.size);this.owner.el.dataset.modelRequests=String(this.pending.size);
+ }
+ makeMask(record){
+  const scene=new THREE.Scene(),white=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}),m=record.meta;
+  if(m.project_id==='P02')for(const ring of m.selection_rings_m){let a=0,cx=0,cy=0;for(let i=1;i<ring.length;i++){const [x,y]=ring[i-1],[u,v]=ring[i],q=x*v-u*y;a+=q;cx+=(x+u)*q;cy+=(y+v)*q;}cx/=3*a;cy/=3*a;const r=Math.sqrt(Math.abs(a/2)/Math.PI),h=r>13?17:15,profile=[new THREE.Vector2(0,0),new THREE.Vector2(r,0),new THREE.Vector2(r,h)];for(let j=9;j>=0;j--){const rr=r*j/10;profile.push(new THREE.Vector2(rr,h+2.3*Math.sqrt(1-(rr/r)**2)));}const proxy=new THREE.Mesh(new THREE.LatheGeometry(profile,64),white);proxy.position.set(cx,0,-cy);proxy.userData.kind='industrial_elements';scene.add(proxy);}
+  else {const ring=m.selection_rings_m[0],xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]),a=Math.atan2(ring[1][1]-ring[0][1],ring[1][0]-ring[0][0])-Math.PI/2;const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.max(...xs)-Math.min(...xs),16.8,Math.max(...ys)-Math.min(...ys)),white);proxy.position.y=8.4;proxy.rotation.y=a;proxy.userData.kind='existing_structure';scene.add(proxy);}
+  record.group.updateMatrixWorld(true);record.group.traverse(o=>{if(o.isMesh&&o.userData.elementClass==='new_structure'){const c=new THREE.Mesh(o.geometry,white);c.matrix.copy(o.matrixWorld);c.matrixAutoUpdate=false;c.userData.kind='new_structure';scene.add(c);}});record.maskScene=scene;
+ }
+ drawSelection(record,gl){
+  const w=this.map.getCanvas().clientWidth,h=this.map.getCanvas().clientHeight;if(!w||!h)return;
+  if(!this.maskTarget){this.maskTarget=new THREE.WebGLRenderTarget(w,h);this.edgeScene=new THREE.Scene();this.edgeCamera=new THREE.Camera();this.edgeMaterial=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{mask:{value:this.maskTarget.texture},radius:{value:new THREE.Vector2(4/w,4/h)}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D mask;uniform vec2 radius;varying vec2 vUv;void main(){float c=texture2D(mask,vUv).r;float edge=0.;for(int i=0;i<16;i++){float a=float(i)*6.2831853/16.;edge=max(edge,texture2D(mask,vUv+vec2(cos(a),sin(a))*radius).r);}float closeHole=min(min(texture2D(mask,vUv+vec2(radius.x,0.)).r,texture2D(mask,vUv-vec2(radius.x,0.)).r),min(texture2D(mask,vUv+vec2(0.,radius.y)).r,texture2D(mask,vUv-vec2(0.,radius.y)).r));float alpha=edge*(1.-max(c,closeHole));if(alpha<.1)discard;gl_FragColor=vec4(.7490196,1.,0.,alpha);}`});this.edgeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.edgeMaterial));}
+  if(this.maskTarget.width!==w||this.maskTarget.height!==h){this.maskTarget.setSize(w,h);this.edgeMaterial.uniforms.radius.value.set(4/w,4/h);}
+  if(!record.maskScene)this.makeMask(record);for(const node of record.maskScene.children)node.visible=this.controls[node.userData.kind]!==false;
+  const fb=gl.getParameter(gl.FRAMEBUFFER_BINDING);this.camera.projectionMatrix.copy(record.screenMatrix);this.renderer.resetState();this.renderer.setRenderTarget(this.maskTarget);this.renderer.setClearColor(0,0);this.renderer.clear(true,true,true);this.renderer.render(record.maskScene,this.camera);this.renderer.setRenderTarget(null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);this.renderer.setViewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);this.renderer.render(this.edgeScene,this.edgeCamera);
  }
  pick(e){
   const p=new THREE.Vector2(e.point.x/this.map.getCanvas().clientWidth*2-1,1-e.point.y/this.map.getCanvas().clientHeight*2);

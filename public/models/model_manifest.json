@@ -1,390 +1,5 @@
 [
   {
-    "model_id": "pilot-1933",
-    "site_id": "SITE-P01",
-    "project_id": "P01",
-    "poi_id": null,
-    "name": "1933老场坊",
-    "coordinates": [
-      121.48775082709473,
-      31.25654655763539
-    ],
-    "orientation": 0,
-    "scale": 1,
-    "units": "metres",
-    "axes": "glTF x=east y=up z=south",
-    "lod": 3,
-    "status": "existing_completed",
-    "accuracy": "Schematic source-informed architectural model; not measured or as-built",
-    "orientation_note": "OSM outer-edge azimuth; internal arrangement approximated from published plan",
-    "replaced_feature_ids": [
-      "w131469476"
-    ],
-    "tools": [
-      "Blender 5.3.1 Python",
-      "GeoPandas",
-      "OSM"
-    ],
-    "glb": "pilot-1933.glb",
-    "bytes": 568148,
-    "polygon_count": 4816,
-    "context_count": 176,
-    "sources": [
-      "https://www.openstreetmap.org/way/131469476",
-      "https://archipelvzw.be/storage/files/Publication/385/china-plannen.pdf#page=81",
-      "https://mascontext.com/issues/legacy/an-unlikely-legacy-1933-shanghai"
-    ],
-    "selection_rings_m": [
-      [
-        [
-          -40.844887044231555,
-          -31.93798884990455
-        ],
-        [
-          -39.787394760854916,
-          31.614917438706097
-        ],
-        [
-          -29.557804801502567,
-          40.728717450409
-        ],
-        [
-          33.81972385048615,
-          39.68651572332734
-        ],
-        [
-          40.82042931739221,
-          31.614921397338918
-        ],
-        [
-          39.791991897791995,
-          -30.19727298263461
-        ],
-        [
-          30.695848376543132,
-          -40.79684625199725
-        ],
-        [
-          -32.6631153492743,
-          -39.75462587504666
-        ],
-        [
-          -40.844887044231555,
-          -31.93798884990455
-        ]
-      ]
-    ],
-    "note_zh": "OSM外轮廓比例；四层环廊、24边形中央体、26座廊桥及新剧场屋顶。桥位、蘑菇柱、立面开间、每层4.2米和屋顶曲率均为图纸/照片支持的近似，不是测绘或竣工模型。",
-    "note_en": "OSM envelope proportions; four gallery levels, 24-sided core, 26 bridges and added theatre roof. Bridge positions, mushroom columns, facade bays, 4.2 m storeys and roof curvature are source-informed approximations, not measured/as-built geometry.",
-    "height_accuracy": "source_informed_schematic",
-    "element_groups": [
-      "existing_structure",
-      "new_structure",
-      "industrial_elements",
-      "facade_details",
-      "landscape",
-      "architectural_edges"
-    ],
-    "edges": "Geometry-derived at 32 degrees in Three.js; editable curves in .blend. Not a triangulation wireframe.",
-    "license": "Original schematic derived geometry; OSM footprint database ODbL-1.0; reference images not redistributed."
-  },
-  {
-    "model_id": "pilot-tank",
-    "site_id": "SITE-P02",
-    "project_id": "P02",
-    "poi_id": null,
-    "name": "上海油罐艺术中心",
-    "coordinates": [
-      121.45942049197804,
-      31.166825433241634
-    ],
-    "orientation": 0,
-    "scale": 1,
-    "units": "metres",
-    "axes": "glTF x=east y=up z=south",
-    "lod": 3,
-    "status": "existing_completed",
-    "accuracy": "Schematic source-informed architectural model; not measured or as-built",
-    "orientation_note": "True east/north OSM centres and area-equivalent radii; no site-boundary extrusion",
-    "replaced_feature_ids": [
-      "w725029867",
-      "w725029868",
-      "w725029869",
-      "w725029870",
-      "w725029871"
-    ],
-    "tools": [
-      "Blender 5.3.1 Python",
-      "GeoPandas",
-      "OSM"
-    ],
-    "glb": "pilot-tank.glb",
-    "bytes": 452460,
-    "polygon_count": 6848,
-    "context_count": 25,
-    "sources": [
-      "https://www.archdaily.com/935196/tank-shanghai-open-architecture",
-      "https://www.openarch.com/sites/default/files/pdf/2019-12/2019_07_AJ.pdf"
-    ],
-    "selection_rings_m": [
-      [
-        [
-          64.96402582275864,
-          -36.2033024210817
-        ],
-        [
-          64.90687850063043,
-          -45.21722317187435
-        ],
-        [
-          59.53938972932227,
-          -52.468305089180596
-        ],
-        [
-          50.9017737112625,
-          -55.19580953737052
-        ],
-        [
-          42.3117999765258,
-          -52.357515882076854
-        ],
-        [
-          37.03004522326921,
-          -45.028874826838816
-        ],
-        [
-          37.087216351664594,
-          -36.01495422599279
-        ],
-        [
-          42.46424596557702,
-          -28.763883521102958
-        ],
-        [
-          51.09230874989335,
-          -26.036385922085444
-        ],
-        [
-          59.691797209740585,
-          -28.874672481782344
-        ],
-        [
-          64.96402582275864,
-          -36.2033024210817
-        ]
-      ],
-      [
-        [
-          56.70749764964296,
-          12.935268484626096
-        ],
-        [
-          56.65034354260069,
-          3.9213471571429297
-        ],
-        [
-          51.27334032580189,
-          -3.3297311065285133
-        ],
-        [
-          42.645296146479154,
-          -6.057228941027107
-        ],
-        [
-          34.0458308608151,
-          -3.218928400582533
-        ],
-        [
-          28.773640192055247,
-          4.10971732143855
-        ],
-        [
-          28.8308181372534,
-          13.112551265818066
-        ],
-        [
-          34.19829461739551,
-          20.374705467649584
-        ],
-        [
-          42.835853107525715,
-          23.10219653662757
-        ],
-        [
-          51.42576557210393,
-          20.263903006683343
-        ],
-        [
-          56.70749764964296,
-          12.935268484626096
-        ]
-      ],
-      [
-        [
-          -62.2544864850257,
-          33.76821235272034
-        ],
-        [
-          -68.57535956548305,
-          32.12734088005931
-        ],
-        [
-          -74.79133755301672,
-          34.156346937324955
-        ],
-        [
-          -78.9098706746142,
-          39.20106847207862
-        ],
-        [
-          -79.6439186657563,
-          45.66493155635062
-        ],
-        [
-          -76.7360921551294,
-          51.49679528480947
-        ],
-        [
-          -71.13024634476218,
-          54.83401357691083
-        ],
-        [
-          -64.59965614275525,
-          54.63440136607114
-        ],
-        [
-          -59.213130541406116,
-          50.94232071361097
-        ],
-        [
-          -56.68672864496115,
-          44.944113061903714
-        ],
-        [
-          -57.82127625728309,
-          38.546785057252876
-        ],
-        [
-          -62.2544864850257,
-          33.76821235272034
-        ]
-      ],
-      [
-        [
-          -12.25965403138901,
-          -3.3852846926938995
-        ],
-        [
-          -18.59007535280522,
-          -5.026186003955795
-        ],
-        [
-          -24.79655106896,
-          -2.997209512072241
-        ],
-        [
-          -28.924656342486937,
-          2.0474922762408765
-        ],
-        [
-          -29.649203776749413,
-          8.511351521107937
-        ],
-        [
-          -26.750928402780648,
-          14.343228742462506
-        ],
-        [
-          -21.14507864395132,
-          17.691560645585113
-        ],
-        [
-          -14.604930782497384,
-          17.4808921240055
-        ],
-        [
-          -9.218368720522577,
-          13.799924410504604
-        ],
-        [
-          -6.6919295231990334,
-          7.801729040668596
-        ],
-        [
-          -7.826450833657002,
-          1.3933087609330534
-        ],
-        [
-          -12.25965403138901,
-          -3.3852846926938995
-        ]
-      ],
-      [
-        [
-          -55.46669845551276,
-          -9.449862793090496
-        ],
-        [
-          -61.78759636217401,
-          -11.090738232472908
-        ],
-        [
-          -68.00360110663473,
-          -9.061736293792782
-        ],
-        [
-          -72.12215433603522,
-          -4.017017715360509
-        ],
-        [
-          -72.84667573367041,
-          2.4468444393012554
-        ],
-        [
-          -69.94837482483489,
-          8.278709749556674
-        ],
-        [
-          -64.34250813994213,
-          11.627018680340951
-        ],
-        [
-          -57.81189113649327,
-          11.416323447564496
-        ],
-        [
-          -52.42534104774183,
-          7.735333714395191
-        ],
-        [
-          -49.89892494988693,
-          1.7371280535744453
-        ],
-        [
-          -51.03347314846295,
-          -4.6712875272260375
-        ],
-        [
-          -55.46669845551276,
-          -9.449862793090496
-        ]
-      ]
-    ],
-    "note_zh": "五罐中心与半径来自OSM；罐体、穹顶与新增入口、天窗、立方展厅和穿罐体量分别建模。15/17米罐高、曲率、入口尺寸与方向为近似；未重建完整地景及地下空间。",
-    "note_en": "Five tank centres and radii derive from OSM. Retained shells/domes and new entrances, oculus, cubic galleries and through-volume are separate. 15/17 m shell heights, curvature and portal dimensions/orientations are approximations; full landscape and underground halls are omitted.",
-    "height_accuracy": "source_informed_schematic",
-    "element_groups": [
-      "existing_structure",
-      "new_structure",
-      "industrial_elements",
-      "facade_details",
-      "landscape",
-      "architectural_edges"
-    ],
-    "edges": "Geometry-derived at 32 degrees in Three.js; editable curves in .blend. Not a triangulation wireframe.",
-    "license": "Original schematic derived geometry; OSM footprint database ODbL-1.0; reference images not redistributed."
-  },
-  {
     "model_id": "pilot-pearl",
     "site_id": null,
     "project_id": null,
@@ -1501,6 +1116,392 @@
     "note_zh": "总高468米、50/45米大球、14米小球及7米柱径依据工程参访报告。球体位置、斜撑与三向朝向为近似；裙房、幕墙网格及内部结构未复原。",
     "note_en": "468 m overall height, 50/45 m principal spheres, 14 m small spheres and 7 m columns follow the engineering excursion report. Sphere positions, splayed supports and threefold azimuth are approximate; podium, curtain-wall grid and internal structure are omitted.",
     "height_accuracy": "published_total_and_diameters_schematic_placement",
+    "element_groups": [
+      "existing_structure",
+      "new_structure",
+      "industrial_elements",
+      "facade_details",
+      "landscape",
+      "architectural_edges"
+    ],
+    "edges": "Geometry-derived at 32 degrees in Three.js; editable curves in .blend. Not a triangulation wireframe.",
+    "license": "Original schematic derived geometry; OSM footprint database ODbL-1.0; reference images not redistributed."
+  },
+  {
+    "model_id": "pilot-1933",
+    "site_id": "SITE-P01",
+    "project_id": "P01",
+    "poi_id": null,
+    "name": "1933老场坊",
+    "coordinates": [
+      121.48775082709473,
+      31.25654655763539
+    ],
+    "orientation": 0,
+    "scale": 1,
+    "units": "metres",
+    "axes": "glTF x=east y=up z=south",
+    "lod": 3,
+    "status": "existing_completed",
+    "accuracy": "Schematic source-informed architectural model; not measured or as-built",
+    "orientation_note": "OSM outer-edge azimuth; internal arrangement approximated from published plan",
+    "replaced_feature_ids": [
+      "w131469476"
+    ],
+    "tools": [
+      "Blender 5.3.1 Python",
+      "GeoPandas",
+      "OSM"
+    ],
+    "glb": "pilot-1933.glb",
+    "bytes": 3300736,
+    "polygon_count": 26980,
+    "context_count": 176,
+    "sources": [
+      "https://www.openstreetmap.org/way/131469476",
+      "https://archipelvzw.be/storage/files/Publication/385/china-plannen.pdf#page=81",
+      "https://mascontext.com/issues/legacy/an-unlikely-legacy-1933-shanghai"
+    ],
+    "selection_rings_m": [
+      [
+        [
+          -40.844887044231555,
+          -31.93798884990455
+        ],
+        [
+          -39.787394760854916,
+          31.614917438706097
+        ],
+        [
+          -29.557804801502567,
+          40.728717450409
+        ],
+        [
+          33.81972385048615,
+          39.68651572332734
+        ],
+        [
+          40.82042931739221,
+          31.614921397338918
+        ],
+        [
+          39.791991897791995,
+          -30.19727298263461
+        ],
+        [
+          30.695848376543132,
+          -40.79684625199725
+        ],
+        [
+          -32.6631153492743,
+          -39.75462587504666
+        ],
+        [
+          -40.844887044231555,
+          -31.93798884990455
+        ]
+      ]
+    ],
+    "note_zh": "OSM外轮廓比例；四层环廊、24边形中央体、26座廊桥及新剧场屋顶。桥位、蘑菇柱、立面开间、每层4.2米和屋顶曲率均为图纸/照片支持的近似，不是测绘或竣工模型。 西立面的圆形花格与竖向构件依据作者拍摄画面；开间数量、尺寸与深度为近似。",
+    "note_en": "OSM envelope proportions; four gallery levels, 24-sided core, 26 bridges and added theatre roof. Bridge positions, mushroom columns, facade bays, 4.2 m storeys and roof curvature are source-informed approximations, not measured/as-built geometry. West-facade circular lattice and vertical fins follow the supplied filming still; bay counts, module sizes and depths are schematic.",
+    "height_accuracy": "source_informed_schematic",
+    "element_groups": [
+      "existing_structure",
+      "new_structure",
+      "industrial_elements",
+      "facade_details",
+      "landscape",
+      "architectural_edges"
+    ],
+    "edges": "Geometry-derived at 32 degrees in Three.js; editable curves in .blend. Not a triangulation wireframe.",
+    "license": "Original schematic derived geometry; OSM footprint database ODbL-1.0; reference images not redistributed."
+  },
+  {
+    "model_id": "pilot-tank",
+    "site_id": "SITE-P02",
+    "project_id": "P02",
+    "poi_id": null,
+    "name": "上海油罐艺术中心",
+    "coordinates": [
+      121.45942049197804,
+      31.166825433241634
+    ],
+    "orientation": 0,
+    "scale": 1,
+    "units": "metres",
+    "axes": "glTF x=east y=up z=south",
+    "lod": 3,
+    "status": "existing_completed",
+    "accuracy": "Schematic source-informed architectural model; not measured or as-built",
+    "orientation_note": "True east/north OSM centres and area-equivalent radii; no site-boundary extrusion",
+    "replaced_feature_ids": [
+      "w725029867",
+      "w725029868",
+      "w725029869",
+      "w725029870",
+      "w725029871",
+      "w745536121"
+    ],
+    "tools": [
+      "Blender 5.3.1 Python",
+      "GeoPandas",
+      "OSM"
+    ],
+    "glb": "pilot-tank.glb",
+    "bytes": 599276,
+    "polygon_count": 7330,
+    "context_count": 25,
+    "sources": [
+      "https://www.archdaily.com/935196/tank-shanghai-open-architecture",
+      "https://www.openarch.com/sites/default/files/pdf/2019-12/2019_07_AJ.pdf"
+    ],
+    "selection_rings_m": [
+      [
+        [
+          64.96402582275864,
+          -36.2033024210817
+        ],
+        [
+          64.90687850063043,
+          -45.21722317187435
+        ],
+        [
+          59.53938972932227,
+          -52.468305089180596
+        ],
+        [
+          50.9017737112625,
+          -55.19580953737052
+        ],
+        [
+          42.3117999765258,
+          -52.357515882076854
+        ],
+        [
+          37.03004522326921,
+          -45.028874826838816
+        ],
+        [
+          37.087216351664594,
+          -36.01495422599279
+        ],
+        [
+          42.46424596557702,
+          -28.763883521102958
+        ],
+        [
+          51.09230874989335,
+          -26.036385922085444
+        ],
+        [
+          59.691797209740585,
+          -28.874672481782344
+        ],
+        [
+          64.96402582275864,
+          -36.2033024210817
+        ]
+      ],
+      [
+        [
+          56.70749764964296,
+          12.935268484626096
+        ],
+        [
+          56.65034354260069,
+          3.9213471571429297
+        ],
+        [
+          51.27334032580189,
+          -3.3297311065285133
+        ],
+        [
+          42.645296146479154,
+          -6.057228941027107
+        ],
+        [
+          34.0458308608151,
+          -3.218928400582533
+        ],
+        [
+          28.773640192055247,
+          4.10971732143855
+        ],
+        [
+          28.8308181372534,
+          13.112551265818066
+        ],
+        [
+          34.19829461739551,
+          20.374705467649584
+        ],
+        [
+          42.835853107525715,
+          23.10219653662757
+        ],
+        [
+          51.42576557210393,
+          20.263903006683343
+        ],
+        [
+          56.70749764964296,
+          12.935268484626096
+        ]
+      ],
+      [
+        [
+          -62.2544864850257,
+          33.76821235272034
+        ],
+        [
+          -68.57535956548305,
+          32.12734088005931
+        ],
+        [
+          -74.79133755301672,
+          34.156346937324955
+        ],
+        [
+          -78.9098706746142,
+          39.20106847207862
+        ],
+        [
+          -79.6439186657563,
+          45.66493155635062
+        ],
+        [
+          -76.7360921551294,
+          51.49679528480947
+        ],
+        [
+          -71.13024634476218,
+          54.83401357691083
+        ],
+        [
+          -64.59965614275525,
+          54.63440136607114
+        ],
+        [
+          -59.213130541406116,
+          50.94232071361097
+        ],
+        [
+          -56.68672864496115,
+          44.944113061903714
+        ],
+        [
+          -57.82127625728309,
+          38.546785057252876
+        ],
+        [
+          -62.2544864850257,
+          33.76821235272034
+        ]
+      ],
+      [
+        [
+          -12.25965403138901,
+          -3.3852846926938995
+        ],
+        [
+          -18.59007535280522,
+          -5.026186003955795
+        ],
+        [
+          -24.79655106896,
+          -2.997209512072241
+        ],
+        [
+          -28.924656342486937,
+          2.0474922762408765
+        ],
+        [
+          -29.649203776749413,
+          8.511351521107937
+        ],
+        [
+          -26.750928402780648,
+          14.343228742462506
+        ],
+        [
+          -21.14507864395132,
+          17.691560645585113
+        ],
+        [
+          -14.604930782497384,
+          17.4808921240055
+        ],
+        [
+          -9.218368720522577,
+          13.799924410504604
+        ],
+        [
+          -6.6919295231990334,
+          7.801729040668596
+        ],
+        [
+          -7.826450833657002,
+          1.3933087609330534
+        ],
+        [
+          -12.25965403138901,
+          -3.3852846926938995
+        ]
+      ],
+      [
+        [
+          -55.46669845551276,
+          -9.449862793090496
+        ],
+        [
+          -61.78759636217401,
+          -11.090738232472908
+        ],
+        [
+          -68.00360110663473,
+          -9.061736293792782
+        ],
+        [
+          -72.12215433603522,
+          -4.017017715360509
+        ],
+        [
+          -72.84667573367041,
+          2.4468444393012554
+        ],
+        [
+          -69.94837482483489,
+          8.278709749556674
+        ],
+        [
+          -64.34250813994213,
+          11.627018680340951
+        ],
+        [
+          -57.81189113649327,
+          11.416323447564496
+        ],
+        [
+          -52.42534104774183,
+          7.735333714395191
+        ],
+        [
+          -49.89892494988693,
+          1.7371280535744453
+        ],
+        [
+          -51.03347314846295,
+          -4.6712875272260375
+        ],
+        [
+          -55.46669845551276,
+          -9.449862793090496
+        ]
+      ]
+    ],
+    "note_zh": "五罐中心与半径来自OSM；罐体、穹顶与新增入口、天窗、立方展厅和穿罐体量分别建模。15/17米罐高、曲率、入口尺寸与方向为近似；未重建完整地景及地下空间。 根据公开资料与作者拍摄补充屋顶平台、错列圆洞及OSM博物馆屋面；地形起伏为示意。",
+    "note_en": "Five tank centres and radii derive from OSM. Retained shells/domes and new entrances, oculus, cubic galleries and through-volume are separate. 15/17 m shell heights, curvature and portal dimensions/orientations are approximations; full landscape and underground halls are omitted. Roof terrace, staggered round openings and the mapped museum-roof footprint are added from published material and the author still. Roof relief is schematic.",
+    "height_accuracy": "source_informed_schematic",
     "element_groups": [
       "existing_structure",
       "new_structure",

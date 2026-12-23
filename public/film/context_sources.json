@@ -1,0 +1,34 @@
+{
+  "research_sample_unchanged": true,
+  "HCCH": {
+    "linked_project_id": "P04",
+    "name_zh": "西岸梦中心1栋3栋改造",
+    "name_en": "Renovation of Gate M Buildings 1 and 3",
+    "architect": "HCCH Studio",
+    "address": "龙腾大道2266号",
+    "independent_building_coordinates": null,
+    "coordinate_basis": "Use P04 complex point only, not a position of either building",
+    "sources": [
+      "https://hcchstudio.com/gatem",
+      "https://www.gooood.cn/west-bund-dream-center-bldg1bldg3-by-hcch-studio.htm"
+    ]
+  },
+  "Riverside_Passage": {
+    "name_zh": "边园",
+    "name_en": "Riverside Passage",
+    "architect": "Atelier Deshaus",
+    "address": "杨树浦路2524号杨树浦煤气厂码头",
+    "coordinates": null,
+    "coordinate_status": "Address confirmed; individual coordinate not verified, not plotted",
+    "sources": [
+      "https://www.gooood.cn/riverside-passage-yang-pu-riverfront-urban-space-renovation-china-by-atelier-deshaus.htm",
+      "https://www.archiposition.com/items/6843299215"
+    ]
+  },
+  "Green_Hill": {
+    "linked_project_id": "P05",
+    "sources": [
+      "https://www.gooood.cn/green-hill-regeneration-of-no-1500-yang-shupu-rd-yangpu-district-shanghai-china-by-tjadoriginal-design-studio.htm"
+    ]
+  }
+}

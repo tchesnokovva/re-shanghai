@@ -1,0 +1,48 @@
+{
+  "1933": {
+    "position": [
+      -72,
+      1.7,
+      5
+    ],
+    "target": [
+      -42,
+      9.2,
+      5
+    ],
+    "pullback_position": [
+      -150,
+      55,
+      90
+    ],
+    "bearing": 90,
+    "pitch": 78,
+    "field_of_view": 25,
+    "duration": 14,
+    "final_framing": "West facade lattice, approximate image framing; no calibrated lens solution",
+    "reference": "1933_reference.jpg"
+  },
+  "tank": {
+    "position": [
+      -108,
+      1.7,
+      -72
+    ],
+    "target": [
+      -60,
+      9,
+      -27
+    ],
+    "pullback_position": [
+      -180,
+      80,
+      160
+    ],
+    "bearing": -40,
+    "pitch": 78,
+    "field_of_view": 26,
+    "duration": 20,
+    "final_framing": "North-west tank foreground, neighbouring tank behind; approximate framing, not calibrated footage tracking",
+    "reference": "tank_reference.jpg"
+  }
+}
