@@ -15,6 +15,7 @@ export class CityScene {
   this.map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
   this.map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');
   this.el.dataset.cameraState='settled';this.map.on('movestart',()=>this.el.dataset.cameraState='moving');this.map.on('moveend',()=>this.el.dataset.cameraState='settled');
+  this.map.on('click',e=>{setTimeout(()=>{if(!e.originalEvent?.reShanghaiPicked&&!this.state.cinematic)this.onSelect(null);},0);});
   this.map.on('move',()=>{this.position();this.models?.update();this.updateModelExclusions();});this.map.on('resize',()=>this.position());
   container.dataset.sceneReady='loading';this.ready=this.map.once('load').then(async()=>{await this.loadBase();this.map.resize();this.position();await this.map.once('idle');container.dataset.sceneReady='true';});
  }
@@ -38,7 +39,7 @@ export class CityScene {
   this.map.addSource('links',{type:'geojson',data:{type:'FeatureCollection',features:[]}});this.map.addLayer({id:'links',type:'line',source:'links',paint:{'line-color':'#232725','line-width':1.3,'line-dasharray':[3,3]}});
   addGeo('industrial-footprints','industrial_footprints.geojson');this.map.addLayer({id:'heritage-surfaces',type:'fill',source:'industrial-footprints',minzoom:12.5,paint:{'fill-color':'#FFFFFF','fill-opacity':['interpolate',['linear'],['zoom'],12.5,0,14,.85]}});this.map.addLayer({id:'heritage-edges',type:'line',source:'industrial-footprints',minzoom:13,paint:{'line-color':'#232725','line-width':1,'line-opacity':.65}});
   this.map.setLight({anchor:'viewport',color:'#ffffff',intensity:.3,position:[1.2,195,40]});
-  this.map.on('click','heritage-surfaces',e=>{const p=e.features?.[0]?.properties;if(p?.project_id)this.onSelect(p.project_id);});
+  this.map.on('click','heritage-surfaces',e=>{const p=e.features?.[0]?.properties;if(p?.project_id){if(e.originalEvent?.reShanghaiPicked)return;e.originalEvent.reShanghaiPicked=true;this.onSelect(p.project_id);}});
   this.map.on('mousemove','city-volumes',e=>{this.map.getCanvas().style.cursor=e.features?.length?'help':'';});
   this.map.on('click','building-footprints',e=>{if(e.features?.[0]?.properties?.height_status==='unknown')this.showHeightInfo(e);});this.map.on('click','city-volumes',e=>this.showHeightInfo(e));this.map.on('click','landmark-volumes',e=>this.showHeightInfo(e));
   this.baseLoaded=true;this.updateVisibility();this.map.on('zoomend',()=>this.updateLOD());this.map.on('idle',()=>{this.updateLOD();this.el.dataset.visibleBuildings=String(this.map.getLayer('building-footprints')?new Set(this.map.queryRenderedFeatures(undefined,{layers:['building-footprints']}).map(f=>f.properties.feature_id)).size:0);});this.updateLOD();
@@ -67,17 +68,17 @@ export class CityScene {
  scope(name){if(name==='municipality'){const b=this.spatialManifest.municipality.bounds;this.map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{top:90,bottom:100,left:45,right:45},duration:1800,pitch:0,bearing:0});}else if(name==='central')this.camera({center:[121.49,31.23],zoom:11.35,padding:{top:0,bottom:0,left:0,right:0},pitch:this.state.pitch,bearing:0,duration:1600});}
  set(state,items){this.state=state;this.items=items;this.reconcile();this.updateVisibility();}
  color(item){const s=this.state;if(s.markerColors?.[idOf(item)])return s.markerColors[idOf(item)];if(idOf(item)===s.selected)return C.lime;if(item.poi_id)return '#F3F3EB';
-  if(s.theme==='function')return functionColors[item.function_class]||C.lime;
+  if(s.theme==='function')return functionColors[item.function_class]||C.graphite;
   if(s.theme==='status'||s.theme==='future')return item.status_2026==='under_construction'||item.site_status_2026?.includes('construction')?C.orange:item.intervention_type==='new_build'?C.graphite:C.blue;
   if(s.theme==='access'){const a=item.access_category||item.visitor?.access_category;return {free_public_access:C.blue,paid_public_access:'#5477C4',restricted_access:C.graphite,unknown:'#c5c6c0',under_construction:C.orange}[a]||C.graphite;}
-  if(s.theme==='strategy')return {S1:'#1244CE',S2:'#5477C4',S3:'#24396D',S4:'#879CBF',S5:'#B1BBCB',S6:'#929694'}[item.strategy_primary_code]||C.lime;
+  if(s.theme==='strategy')return {S1:'#1244CE',S2:'#5477C4',S3:'#24396D',S4:'#879CBF',S5:'#B1BBCB',S6:'#929694'}[item.strategy_primary_code]||C.graphite;
   if(s.theme==='preservation')return preservationColors[item.preservation_degree_code]||C.graphite;
   if(s.theme==='social')return item.xhs?C.blue:C.graphite;
   if(s.theme==='industry')return {能源:'#24396D',食品:'#879CBF',纺织:'#5477C4',仓储物流:C.blue}[item.industry]||'#908C7C';
   return C.graphite;
  }
  reconcile(){
-  const grouped=this.state.layout==='map';let seen=new Map(),items=[];
+  const grouped=this.state.layout==='map'&&!this.state.ungroupMarkers;let seen=new Map(),items=[];
   for(const item of this.items){if(grouped&&item.lon==null)continue;const key=grouped?`${item.lon.toFixed(5)},${item.lat.toFixed(5)}`:idOf(item);if(seen.has(key)){seen.get(key).count++;seen.get(key).members.push(item);continue;}let rep={...item,count:1,members:[item]};seen.set(key,rep);items.push(rep);}
   this.displayItems=items;let wanted=new Set(items.map(idOf));
   for(const [id,n] of this.nodes)if(!wanted.has(id)){n.remove();this.nodes.delete(id);}
@@ -95,7 +96,7 @@ export class CityScene {
   if(this.state.layout==='function')for(let item of this.displayItems){let f=item.function_class||'混合复合';(groups[f]??=[]).push(item);}
   for(let item of this.displayItems){let id=idOf(item),n=this.nodes.get(id),x,y;
    if(this.state.layout==='function'){const keys=Object.keys(functionColors),group=groups[item.function_class||'混合复合'],index=group.indexOf(item),col=keys.indexOf(item.function_class||'混合复合');x=(col+.5)*w/5+(index%3-1)*23;y=(this.state.cinematic?330:w<760?120:250)+Math.floor(index/3)*Math.max(14,Math.min(38,(h-(this.state.cinematic?330:w<760?120:250)-80)/8));}
-   else{let p=this.map.project([item.lon,item.lat]);x=p.x;y=p.y;}
+   else{let p=item.lon!=null?this.map.project([item.lon,item.lat]):{x:w/2,y:h-30};x=p.x;y=p.y;}
    if(this.state.markerPositions?.[id]){[x,y]=this.state.markerPositions[id];}
    n.style.opacity=this.models?.hasVisible(id)?'0':'1';n.style.pointerEvents=this.models?.hasVisible(id)?'none':'';n.style.transform=`translate(${x}px,${y}px)`;n.style.visibility=x<0||x>w||y<0||y>h?'hidden':'visible';n.dataset.x=x;n.dataset.y=y;const caption=n.querySelector('.pin-label'),heading=document.querySelector(this.state.cinematic?'#cinematic-label':'#map-heading');if(caption&&heading){const a=caption.getBoundingClientRect(),b=heading.getBoundingClientRect();caption.style.visibility=a.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top?'hidden':'';}
   }

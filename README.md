@@ -26,7 +26,7 @@ The catalogue is a documented research sample, **not a complete register of Shan
 
 ## Story, Atlas and capture mode
 
-Story is the default entry, with six research chapters. Atlas retains the interactive map, catalogue, transformations, social analysis and itinerary tools; About explains sources and limitations.
+Story is a full-screen narrative with six chapters, including social analysis and Transformation over time. Atlas is the free map, catalogue and itinerary workspace; its contextual panels open only on demand. About is a document page, without a map. The 22-second Sankey assembly follows the same project markers through original-industry clusters, nodes and sequentially revealed flows; C05 reuses this exact component.
 
 Press **C** for the cinematic scene library C01–C11. Select a scene, then Play/Pause or Replay. **H** hides controls; Space pauses playback; the final frame holds. Capture at 1920×1080. Direct scene links use `#film=C05&lang=zh&clean=1&time=0`. The 1933 and TANK match-cut camera settings are in `public/film/camera_presets.json`; these are source-informed approximations, not calibrated footage tracking. Private filming stills are excluded from this repository.
 

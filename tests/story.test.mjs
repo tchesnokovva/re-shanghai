@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {sankeyLayout,barChart} from '../src/charts.js';
+import {aggregateSocial} from '../src/model.js';
+import {completed,storySteps} from '../src/story.js';
+const data=JSON.parse(readFileSync(new URL('../public/data/atlas.json',import.meta.url)));
+test('Sankey flows conserve the 34-project cohort on both sides',()=>{const rows=completed(data),l=sankeyLayout(rows);assert.equal(rows.length,34);assert.equal(l.flows.reduce((n,f)=>n+f.n,0),34);for(const [key,node]of Object.entries(l.olds))assert.equal(l.flows.filter(f=>f.a===key).reduce((n,f)=>n+f.n,0),node.count);for(const [key,node]of Object.entries(l.news))assert.equal(l.flows.filter(f=>f.b===key).reduce((n,f)=>n+f.n,0),node.count);});
+test('Percentage bars use the denominator, not the largest category',()=>{const html=barChart([{category:'建筑参观',count:364},{category:'历史学习',count:49}],{group:'social',denominator:719,percent:true});assert.ok(html.includes('width:'+100*364/719+'%'));assert.ok(html.includes('0–100%'));});
+test('Story includes every nonzero social category once in the detailed pages',()=>{const social=aggregateSocial(data,data.projects),steps=storySteps(data,4);for(const scheme of ['A','B','C','D','E','S']){const originals=social.profiles[scheme].filter(x=>x.count>0),pages=steps.filter(s=>s.scheme===scheme&&!s.comparison),shown=pages.flatMap(s=>originals.slice(s.offset,s.offset+5));assert.deepEqual(shown,originals);}assert.equal(storySteps(data,5)[0].kind,'timeline');assert.equal(storySteps(data,5).at(-1).kind,'future');});

@@ -24,7 +24,7 @@ export class ArchitecturalLayer {
   const task=this.loader.loadAsync(ROOT+m.glb).then(gltf=>{
    const group=gltf.scene;group.name=m.model_id;let triangles=0,meshes=0;
    group.traverse(o=>{if(!o.isMesh||o.userData.isOutline)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.userData.elementClass=o.userData.element_class||o.parent?.name||'existing_structure';o.material=o.material.clone();o.material.roughness=1;o.material.metalness=0;o.material.polygonOffset=true;o.material.polygonOffsetFactor=1;o.material.polygonOffsetUnits=1;o.material.transparent=true;
-    o.material.userData.originalColor=o.material.color.clone();const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,32),new THREE.LineBasicMaterial({color:o.userData.elementClass==='new_structure'?'#d8dcd9':'#292D2D',transparent:true,opacity:.65,depthWrite:false}));edges.name='architectural_edges';edges.userData.elementClass='architectural_edges';edges.raycast=()=>{};o.add(edges);
+    o.material.userData.originalColor=o.material.color.clone();const edges=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,55),new THREE.LineBasicMaterial({color:o.userData.elementClass==='new_structure'?'#d8dcd9':'#292D2D',transparent:true,opacity:.65,depthWrite:false}));edges.name='architectural_edges';edges.userData.elementClass='architectural_edges';edges.raycast=()=>{};o.add(edges);
 
    });
    const outline=new THREE.Group();outline.name='selection_outline';
@@ -55,7 +55,7 @@ export class ArchitecturalLayer {
    for(const r of this.records.values())r.group.visible=r===record&&alpha>0;
    if(alpha<=0)continue;
    const selected=[m.project_id,m.site_id,m.poi_id].filter(Boolean).includes(this.owner.state.selected);
-   group.traverse(o=>{if(o===group||o===outline)return;const kind=o.userData.elementClass||o.name;if(o.userData.isOutline){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity;o.material.color.set(this.controls.edgeColors?.[kind]||(kind==='new_structure'?'#d8dcd9':'#292D2D'));return;}if(o.isMesh){o.visible=this.controls[kind]!==false&&(kind!=='facade_details'||m.project_id!=='P01'||this.map.getZoom()>=17.5||this.owner.state.cinematic);o.material.opacity=alpha;if(this.controls.surfaceColors?.[kind])o.material.color.set(this.controls.surfaceColors[kind]);else o.material.color.copy(o.material.userData.originalColor);}else if(o.isLineSegments){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity*(m.poi_id ? .22 : Math.max(.15,Math.min(1,(this.map.getZoom()-15)/3)));const parent=o.parent.userData.elementClass;o.material.color.set(this.controls.edgeColors?.[parent]||(parent==='new_structure'?'#d8dcd9':'#292D2D'));}});
+   group.traverse(o=>{if(o===group||o===outline)return;const kind=o.userData.elementClass||o.name;if(o.userData.isOutline){o.visible=this.controls.edges&&this.controls.architectural_edges!==false;o.material.opacity=alpha*this.controls.edgeOpacity;o.material.color.set(this.controls.edgeColors?.[kind]||(kind==='new_structure'?'#d8dcd9':'#292D2D'));return;}if(o.isMesh){o.visible=this.controls[kind]!==false&&(kind!=='facade_details'||m.project_id!=='P01'||this.map.getZoom()>=18.35);o.material.opacity=alpha;if(this.controls.surfaceColors?.[kind])o.material.color.set(this.controls.surfaceColors[kind]);else o.material.color.copy(o.material.userData.originalColor);}else if(o.isLineSegments){o.visible=this.controls.edges&&this.controls.architectural_edges!==false&&this.map.getZoom()>=17.5&&o.parent.userData.elementClass!=='facade_details';o.material.opacity=alpha*this.controls.edgeOpacity*(m.poi_id ? .08 : .25*Math.max(0,Math.min(1,(this.map.getZoom()-17.5)/1.5)));const parent=o.parent.userData.elementClass;o.material.color.set(this.controls.edgeColors?.[parent]||(parent==='new_structure'?'#d8dcd9':'#292D2D'));}});
    // Only the sourced ground outline is lime; surfaces and architectural edges
    // keep the retained/new semantics, including when a model is selected.
    outline.visible=false;
@@ -80,12 +80,13 @@ export class ArchitecturalLayer {
   const fb=gl.getParameter(gl.FRAMEBUFFER_BINDING);this.camera.projectionMatrix.copy(record.screenMatrix);this.renderer.resetState();this.renderer.setRenderTarget(this.maskTarget);this.renderer.setClearColor(0,0);this.renderer.clear(true,true,true);this.renderer.render(record.maskScene,this.camera);this.renderer.setRenderTarget(null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);this.renderer.setViewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);this.renderer.render(this.edgeScene,this.edgeCamera);
  }
  pick(e){
+  if(e.originalEvent?.reShanghaiPicked)return;
   const p=new THREE.Vector2(e.point.x/this.map.getCanvas().clientWidth*2-1,1-e.point.y/this.map.getCanvas().clientHeight*2);
   for(const r of this.records.values()){
    if(this.alpha(r.meta)<.5||!r.screenMatrix)continue;
    const inv=r.screenMatrix.clone().invert(),near=new THREE.Vector3(p.x,p.y,-1).applyMatrix4(inv),far=new THREE.Vector3(p.x,p.y,1).applyMatrix4(inv);
    this.raycaster.set(near,far.sub(near).normalize());r.group.updateMatrixWorld(true);
-   if(this.raycaster.intersectObject(r.group,true).some(hit=>hit.object.isMesh&&hit.object.visible)){this.owner.heightPopup?.remove();this.owner.onSelect(r.meta.project_id||r.meta.poi_id);return;}
+   if(this.raycaster.intersectObject(r.group,true).some(hit=>hit.object.isMesh&&hit.object.visible)){if(e.originalEvent)e.originalEvent.reShanghaiPicked=true;this.owner.heightPopup?.remove();this.owner.onSelect(r.meta.project_id||r.meta.poi_id);return;}
   }
  }
  replacedIds(){return [...this.records.values()].filter(r=>this.alpha(r.meta)>.05).flatMap(r=>r.meta.replaced_feature_ids);}

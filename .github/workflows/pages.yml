@@ -22,7 +22,7 @@ jobs:
       - name: Validate public source and research invariants
         run: |
           node scripts/check.mjs
-          node --test tests/core.test.mjs tests/models.test.mjs
+          node --test tests/core.test.mjs tests/models.test.mjs tests/story.test.mjs
       - uses: actions/configure-pages@v5
       - name: Build for the project subpath
         run: |
